@@ -2,18 +2,18 @@
 
 Chaque notebook suit la même logique :
 
-Implémentation initiale
+* Implémentation initiale
 
-Introduction d’une erreur volontaire
+* Introduction d’une erreur volontaire
 
-Analyse de l’erreur
+* Analyse de l’erreur
 
-Correction
+* Correction
 
-Versionnement Git
+* Versionnement Git
 
 # 2. Structure du dépôt
-
+```
 notebooks/
 ├── .gitkeep
 ├── notebook_moyenne.ipynb
@@ -21,6 +21,7 @@ notebooks/
 ├── notebook_lire_fichier.ipynb
 ├── notebook_api_http.ipynb
 
+```
 # 3. Documentation détaillée des notebooks
 
 ## 3.1 Notebook : Calcul de la moyenne
@@ -32,13 +33,170 @@ Calculer la moyenne d’une liste de valeurs numériques.
 
 ## Implémentation initiale (v0)
 
-<img width="948" height="143" alt="image" src="https://github.com/user-attachments/assets/54bc707c-5286-4f91-9b1f-2b879e9e9160" />
+```
+def moyenne(liste):
 
+    return sum(liste) / len(liste)
+
+print(moyenne([]))
+
+```
 ## Problème rencontré
 
 Si la liste est vide, une division par zéro se produit.
 
 ## Correction (v1)
-<img width="922" height="146" alt="image" src="https://github.com/user-attachments/assets/41826f84-3828-4069-9ba0-9c587874f834" />
 
+```
+def moyenne(liste):
 
+    if len(liste) == 0:
+
+        raise ValueError("Liste vide : impossible de calculer la moyenne")
+
+    return sum(liste) / len(liste)
+
+```
+## 3.2 Notebook : Lecture de fichier
+
+Fichier : notebook_lire_fichier.ipynb
+
+## Objectif
+
+Lire le contenu d’un fichier texte.
+
+## Implémentation initiale (v0)
+
+```
+def lire_fichier(fichier):
+    
+     with open(fichier, "r") as f:
+         
+        return f.readlines()
+
+print(lire_fichier("fichier.txt"))
+
+```
+## Problème rencontré
+
+Le fichier peut ne pas exister.
+
+## Correction avec gestion d’exception (v1)
+
+```
+def lire_fichier(fichier):
+    
+    try:
+        
+        with open(fichier, "r") as f:
+            
+           return f.readlines()
+
+    except FileNotFoundError:
+
+        return ["Erreur : le fichier n'existe pas."]
+
+```
+## Création du fichier (v2)
+
+```
+    with open("fichier.txt", "w") as f:
+    
+       f.write("Ligne 1\nLigne 2\nLigne 3\n")
+
+```
+## 3.3 Notebook : Calcul du carré
+
+Fichier : notebook_carre.ipynb
+
+## Objectif
+
+Calculer le carré d’un nombre donné par l’utilisateur.
+
+## Implémentation initiale (v0)
+
+```
+def carre(x):
+    
+    return x ** 2
+
+x = input("Entrez un nombre : ")
+
+print(carre(x))
+
+```
+## Problème rencontré
+
+L’entrée utilisateur est une chaîne de caractères.
+
+## Correction avec validation de type (v1)
+
+```
+def carre(x):
+
+    if not isinstance(x, (int, float, complex)):
+
+        raise TypeError("x doit être un nombre")
+
+    return x ** 2
+```
+## Version avec gestion d’erreurs (v2)
+```
+try:
+
+    x = float(input("Entrez un nombre : "))
+
+    print(carre(x))
+
+except ValueError:
+
+    print("Erreur : veuillez entrer un nombre valide.")
+```
+## 3.4 Notebook : API HTTP
+
+Fichier : notebook_api_http.ipynb
+
+## Objectif
+
+Récupérer des données depuis une API REST.
+
+## Implémentation initiale avec erreur (v0)
+```
+import requests
+
+def fetch_posts(user_id):
+
+    url = "https://jsonplaceholder.typicode.com/posts_wrong"
+
+    r = requests.get(url, params={"userId": user_id})
+
+    r.raise_for_status()
+
+    return r.json()
+
+print(fetch_posts(1))
+
+```
+## Problème rencontré
+
+L’URL est incorrecte → erreur HTTP 404.
+
+## Correction avec gestion d’erreurs (v1)
+```
+def fetch_posts(user_id):
+
+    try:
+
+        url = "https://jsonplaceholder.typicode.com/posts"
+
+        r = requests.get(url, params={"userId": user_id})
+
+        r.raise_for_status()
+
+        return r.json()
+
+    except requests.exceptions.HTTPError:
+
+        return [f"Erreur HTTP (status={r.status_code})"]
+
+```
