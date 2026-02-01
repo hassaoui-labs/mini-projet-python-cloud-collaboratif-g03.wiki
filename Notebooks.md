@@ -14,7 +14,8 @@ Chaque notebook suit la même logique :
 
 # 2. Structure du dépôt
 ```
-notebooks/
+ notebooks/
+
 ├── .gitkeep
 ├── notebook_moyenne.ipynb
 ├── notebook_carre.ipynb
