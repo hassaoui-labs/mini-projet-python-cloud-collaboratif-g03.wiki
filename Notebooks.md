@@ -27,11 +27,11 @@ notebooks/
 ## 3.1 Notebook : Calcul de la moyenne
 Fichier : notebook_moyenne.ipynb
 
-## Objectif
+* ##  Objectif
 
 Calculer la moyenne d’une liste de valeurs numériques.
 
-## Implémentation initiale (v0)
+* ## Implémentation initiale 
 
 ```
 def moyenne(liste):
@@ -41,11 +41,11 @@ def moyenne(liste):
 print(moyenne([]))
 
 ```
-## Problème rencontré
+* ## Problème rencontré
 
 Si la liste est vide, une division par zéro se produit.
 
-## Correction (v1)
+* ## Correction 
 
 ```
 def moyenne(liste):
@@ -61,11 +61,11 @@ def moyenne(liste):
 
 Fichier : notebook_lire_fichier.ipynb
 
-## Objectif
+* ## Objectif
 
 Lire le contenu d’un fichier texte.
 
-## Implémentation initiale (v0)
+* ## Implémentation initiale 
 
 ```
 def lire_fichier(fichier):
@@ -77,11 +77,11 @@ def lire_fichier(fichier):
 print(lire_fichier("fichier.txt"))
 
 ```
-## Problème rencontré
+* ## Problème rencontré
 
 Le fichier peut ne pas exister.
 
-## Correction avec gestion d’exception (v1)
+* ## Correction avec gestion d’exception 
 
 ```
 def lire_fichier(fichier):
@@ -97,7 +97,7 @@ def lire_fichier(fichier):
         return ["Erreur : le fichier n'existe pas."]
 
 ```
-## Création du fichier (v2)
+* ## Création du fichier 
 
 ```
     with open("fichier.txt", "w") as f:
@@ -109,11 +109,11 @@ def lire_fichier(fichier):
 
 Fichier : notebook_carre.ipynb
 
-## Objectif
+* ## Objectif
 
 Calculer le carré d’un nombre donné par l’utilisateur.
 
-## Implémentation initiale (v0)
+* ## Implémentation initiale 
 
 ```
 def carre(x):
@@ -125,11 +125,11 @@ x = input("Entrez un nombre : ")
 print(carre(x))
 
 ```
-## Problème rencontré
+* ## Problème rencontré
 
 L’entrée utilisateur est une chaîne de caractères.
 
-## Correction avec validation de type (v1)
+* ## Correction avec validation de type 
 
 ```
 def carre(x):
@@ -140,7 +140,7 @@ def carre(x):
 
     return x ** 2
 ```
-## Version avec gestion d’erreurs (v2)
+* ## Version avec gestion d’erreurs 
 ```
 try:
 
@@ -156,11 +156,11 @@ except ValueError:
 
 Fichier : notebook_api_http.ipynb
 
-## Objectif
+* ## Objectif
 
 Récupérer des données depuis une API REST.
 
-## Implémentation initiale avec erreur (v0)
+* ## Implémentation initiale avec erreur 
 ```
 import requests
 
@@ -177,11 +177,11 @@ def fetch_posts(user_id):
 print(fetch_posts(1))
 
 ```
-## Problème rencontré
+* ## Problème rencontré
 
 L’URL est incorrecte → erreur HTTP 404.
 
-## Correction avec gestion d’erreurs (v1)
+* ## Correction avec gestion d’erreurs 
 ```
 def fetch_posts(user_id):
 
