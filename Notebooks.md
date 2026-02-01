@@ -33,15 +33,15 @@ Calculer la moyenne d’une liste de valeurs numériques.
 
 * ## Implémentation initiale 
 
----
+```python
 
 def moyenne(liste):
 
     return sum(liste) / len(liste)
 
 print(moyenne([]))
+```
 
----
 
 * ## Problème rencontré
 
@@ -49,7 +49,7 @@ Si la liste est vide, une division par zéro se produit.
 
 * ## Correction 
 
-```
+```python
 def moyenne(liste):
 
     if len(liste) == 0:
@@ -69,7 +69,7 @@ Lire le contenu d’un fichier texte.
 
 * ## Implémentation initiale 
 
-```
+```python
 def lire_fichier(fichier):
     
      with open(fichier, "r") as f:
@@ -85,7 +85,7 @@ Le fichier peut ne pas exister.
 
 * ## Correction avec gestion d’exception 
 
-```
+```python
 def lire_fichier(fichier):
     
     try:
@@ -101,7 +101,7 @@ def lire_fichier(fichier):
 ```
 * ## Création du fichier 
 
-```
+```python
     with open("fichier.txt", "w") as f:
     
        f.write("Ligne 1\nLigne 2\nLigne 3\n")
@@ -117,7 +117,7 @@ Calculer le carré d’un nombre donné par l’utilisateur.
 
 * ## Implémentation initiale 
 
-```
+```python
 def carre(x):
     
     return x ** 2
@@ -133,8 +133,8 @@ L’entrée utilisateur est une chaîne de caractères.
 
 * ## Correction avec validation de type 
 
-```
-def carre(x):
+```python
+def carre(x):python
 
     if not isinstance(x, (int, float, complex)):
 
@@ -143,7 +143,7 @@ def carre(x):
     return x ** 2
 ```
 * ## Version avec gestion d’erreurs 
-```
+```python
 try:
 
     x = float(input("Entrez un nombre : "))
@@ -163,7 +163,7 @@ Fichier : notebook_api_http.ipynb
 Récupérer des données depuis une API REST.
 
 * ## Implémentation initiale avec erreur 
-```
+```python
 import requests
 
 def fetch_posts(user_id):
@@ -184,7 +184,7 @@ print(fetch_posts(1))
 L’URL est incorrecte → erreur HTTP 404.
 
 * ## Correction avec gestion d’erreurs 
-```
+```python
 def fetch_posts(user_id):
 
     try:
