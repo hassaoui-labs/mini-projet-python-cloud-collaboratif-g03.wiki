@@ -26,7 +26,7 @@ Calculer la moyenne d’une liste de valeurs numériques.
 
 ## Implémentation initiale (v0)
 
-<i`****`mg width="880" height="143" alt="image" src="https://github.com/user-attachments/assets/1be73f79-e5b1-49c6-afbf-c2abab146989" />
+<img width="948" height="143" alt="image" src="https://github.com/user-attachments/assets/54bc707c-5286-4f91-9b1f-2b879e9e9160" />
 
 ## Problème rencontré
 
