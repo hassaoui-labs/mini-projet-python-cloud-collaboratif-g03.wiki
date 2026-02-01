@@ -33,14 +33,16 @@ Calculer la moyenne d’une liste de valeurs numériques.
 
 * ## Implémentation initiale 
 
-```
+---
+
 def moyenne(liste):
 
     return sum(liste) / len(liste)
 
 print(moyenne([]))
 
-```
+---
+
 * ## Problème rencontré
 
 Si la liste est vide, une division par zéro se produit.
