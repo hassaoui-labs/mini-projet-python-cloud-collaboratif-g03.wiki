@@ -13,7 +13,13 @@ Correction
 Versionnement Git
 
 # 2. Structure du dépôt
-<img width="939" height="171" alt="image" src="https://github.com/user-attachments/assets/06930a5f-76ca-4f04-a131-5b757e3034e4" />
+
+notebooks/
+├── .gitkeep
+├── notebook_moyenne.ipynb
+├── notebook_carre.ipynb
+├── notebook_lire_fichier.ipynb
+├── notebook_api_http.ipynb
 
 # 3. Documentation détaillée des notebooks
 
