@@ -32,27 +32,28 @@ import pdb
 def ma_fonction(x):
     pdb.set_trace()  # Point d’arrêt
     resultat = x ** 2
+```
+---
+
+### Commandes utiles dans pdb
+
+
+| Commande | Description |
+|---------|-------------|
+| `n` (next) | Exécuter la ligne suivante |
+| `c` (continue) | Continuer l’exécution jusqu’au prochain point d’arrêt |
+| `p variable` | Afficher la valeur d’une variable |
+| `pp variable` | Affichage formaté (pretty-print) d’une variable |
+| `l` (list) | Afficher le code source autour de la ligne actuelle |
+| `s` (step) | Entrer dans une fonction |
+| `r` (return) | Continuer jusqu’au retour de la fonction actuelle |
+| `q` (quit) | Quitter le débogueur |
 
 ---
 
-#Commandes utiles dans pdb
+## Types d’erreurs déboguées
 
-## Commandes utiles dans pdb
-
-- n (next) : Exécuter la ligne suivante
-- c (continue) : Continuer l’exécution jusqu’au prochain point d’arrêt
-- p variable : Afficher la valeur d’une variable
-- pp variable : Affichage formaté (pretty-print) d’une variable
-- l (list) : Afficher le code source autour de la ligne actuelle
-- s (step) : Entrer dans une fonction
-- r (return) : Continuer jusqu’au retour de la fonction actuelle
-- q (quit) : Quitter le débogueur
-
-
----
-
-#Types d’erreurs déboguées
-1. Erreurs de typage
+### 1. Erreurs de typage
 
 Problème :
 La fonction input() retourne toujours une chaîne de caractères, ce qui peut
@@ -61,10 +62,12 @@ entraîner des erreurs lors d’opérations arithmétiques.
 Solution :
 Conversion explicite des entrées utilisateur et validation des types avant calcul.
 
+```
 x = float(input("Entrez un nombre : "))
 resultat = x ** 2
+```
 
-2. Erreurs logiques
+## 2. Erreurs logiques
 
 Problème :
 Division par zéro ou liste vide non gérée.
@@ -72,12 +75,14 @@ Division par zéro ou liste vide non gérée.
 Solution :
 Ajout de contrôles logiques et gestion explicite des exceptions.
 
+```
 def moyenne(liste):
     if len(liste) == 0:
         raise ValueError("La liste ne peut pas être vide")
     return sum(liste) / len(liste)
+```
 
-3. Erreurs liées à l’environnement cloud
+## 3. Erreurs liées à l’environnement cloud
 
 Problème :
 Fichier introuvable dans Google Colab en raison de l’environnement d’exécution
@@ -86,12 +91,15 @@ temporaire.
 Solution :
 Création explicite du fichier ou gestion de l’exception avant lecture.
 
+```
 import os
 
 if not os.path.exists("mon_fichier.txt"):
     with open("mon_fichier.txt", "w") as f:
         f.write("Contenu initial")
-4. Erreurs réseau (API HTTP)
+```
+
+## 4. Erreurs réseau (API HTTP)
 
 Problème :
 URL incorrecte provoquant une erreur HTTP (404 Not Found).
@@ -99,6 +107,7 @@ URL incorrecte provoquant une erreur HTTP (404 Not Found).
 Solution :
 Vérification du code de statut HTTP et gestion des exceptions réseau.
 
+```
 import requests
 
 try:
@@ -108,24 +117,24 @@ except requests.HTTPError as e:
     print(f"Erreur HTTP : {e}")
 except requests.RequestException as e:
     print(f"Erreur réseau : {e}")
-
+```
 ---
 
-#Bonnes pratiques de debugging
+# Bonnes pratiques de debugging
 
-Valider systématiquement les entrées utilisateur avant toute opération
+- Valider systématiquement les entrées utilisateur avant toute opération
 
-Utiliser des blocs try/except adaptés à chaque type d’erreur
+- Utiliser des blocs try/except adaptés à chaque type d’erreur
 
-Ajouter des commentaires explicatifs pour documenter les corrections
+- Ajouter des commentaires explicatifs pour documenter les corrections
 
-Tester avec des cas limites (valeurs extrêmes, entrées invalides, listes vides)
+- Tester avec des cas limites (valeurs extrêmes, entrées invalides, listes vides)
 
-Documenter les corrections dans les messages de commit
+- Documenter les corrections dans les messages de commit
 
-Utiliser pdb de manière ciblée plutôt que systématique
+- Utiliser pdb de manière ciblée plutôt que systématique
 
-Conserver des versions avec et sans erreur à des fins pédagogiques
+- Conserver des versions avec et sans erreur à des fins pédagogiques
 
 
 ---
